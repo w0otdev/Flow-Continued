@@ -2,6 +2,7 @@
   "flow.config.title": "Flow Config",
   "flow.config.category.easings": "Easings",
   "flow.config.category.background": "Background",
+  "flow.config.category.scale": "Inventory Scale",
   "flow.config.category.compat": "Compatability",
 
   "flow.config.group.easeIn": "Ease In",
@@ -69,6 +70,13 @@
   "flow.config.disabledScreens.desc": "A list of screens to disable the inventory on. The value of each list item should be the screen's class name.",
   "flow.config.disableCrossInventoryAnimations": "Disable Cross Inventory Animations",
   "flow.config.disableCrossInventoryAnimations.desc": "Disable the animations when opening an inventory from another inventory. Useful for servers like Hypixel where many GUIs are inside of inventories and the animations can cause issues.",
+
+  "flow.config.enableInventoryScale": "Enable Separate Inventory Scale",
+  "flow.config.enableInventoryScale.desc": "Scale inventory screens independently without changing the hotbar, HUD, or other GUIs.",
+  "flow.config.inventoryScale": "Inventory GUI Scale",
+  "flow.config.inventoryScale.desc": "The target GUI scale for inventory screens (matches vanilla GUI scale values, with 0.25x steps).",
+  "flow.config.scaleContainers": "Scale All Containers",
+  "flow.config.scaleContainers.desc": "Apply the custom inventory scale to all container screens (chests, crafting tables, furnaces, etc.). Disable to only scale the player inventory.",
 
   "flow.toast.emi.title": "Warning, EMI installed.",
   "flow.toast.emi.description": "EMI does not work well with expand animations, it's recommended to use the sliding animations."

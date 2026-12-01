@@ -53,6 +53,27 @@ public class RenderHelper {
             return;
         }
 
+        if (InventoryScaleHelper.isScaled(cachedScreen)) {
+            float targetScale = InventoryScaleHelper.getTargetGuiScale();
+            ScaledGuiRenderState scaledState = (ScaledGuiRenderState) context.guiRenderState;
+            int startStratum = scaledState.flow$getStratumCount();
+            InventoryScaleHelper.beginScaledExtraction(targetScale, cachedScreen.width, cachedScreen.height);
+            try {
+                GuiGraphicsExtractor scaledContext = new GuiGraphicsExtractor(client, context.guiRenderState, -1000, -1000);
+                renderClosingFrame(scaledContext, cachedScreen.width, cachedScreen.height, progress);
+            } finally {
+                InventoryScaleHelper.endScaledExtraction();
+                int endStratum = scaledState.flow$getStratumCount();
+                scaledState.flow$setScaledRange(startStratum, endStratum, targetScale);
+                context.nextStratum();
+            }
+            return;
+        }
+
+        renderClosingFrame(context, w, h, progress);
+    }
+
+    private static void renderClosingFrame(GuiGraphicsExtractor context, float width, float height, float progress) {
         context.nextStratum();
         float eased = Easings.easeInOutCubic.eval(progress);
         int alpha = Mth.lerpInt(eased, 0x00, 0x40);
@@ -60,24 +81,25 @@ public class RenderHelper {
         int AARRGGBB = (alpha << 24) | (RRGGBB & 0x00FFFFFF);
         float blurIntensity = Mth.lerp(eased, 0, FlowConfig.get().bgBlurIntensity * 16);
 
-        FlowBackgroundHelper.renderBgEffects(w, h, context, blurIntensity, AARRGGBB);
+        FlowBackgroundHelper.renderBgEffects(width, height, context, blurIntensity, AARRGGBB);
 
         context.nextStratum();
         context.pose().pushMatrix();
-        AnimationType animationType = AnimationType.getAnimationType(true);
+        try {
+            AnimationType animationType = AnimationType.getAnimationType(true);
+            OffsetProvider provider = animationType.calculateOffset(width, height, progress, true);
+            provider.apply(context.pose());
 
-        OffsetProvider provider = animationType.calculateOffset(w, h, progress, true);
-        provider.apply(context.pose());
-
-        isRendering = true;
-        FabricLoader.getInstance().getObjectShare().put("flow:is_caching_screen", true);
-        cachedScreen.extractBackground(context, -1000, -1000, 0f);
-        context.nextStratum();
-        cachedScreen.extractRenderState(context, -1000, -1000, 0f);
-        isRendering = false;
-        FabricLoader.getInstance().getObjectShare().put("flow:is_caching_screen", false);
-
-        context.pose().popMatrix();
+            isRendering = true;
+            FabricLoader.getInstance().getObjectShare().put("flow:is_caching_screen", true);
+            cachedScreen.extractBackground(context, -1000, -1000, 0f);
+            context.nextStratum();
+            cachedScreen.extractRenderState(context, -1000, -1000, 0f);
+        } finally {
+            isRendering = false;
+            FabricLoader.getInstance().getObjectShare().put("flow:is_caching_screen", false);
+            context.pose().popMatrix();
+        }
     }
 
     public static void cacheScreen(AbstractContainerScreen<?> screenToCache) {

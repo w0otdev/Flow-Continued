@@ -8,10 +8,17 @@
     },
     "client": [
         "DrawContextMixin",
+        "GuiBannerResultRenderStateMixin",
+        "GuiBookModelRendererMixin",
+        "GuiGraphicsExtractorAccessor",
         "GuiMixin",
+        "GuiRenderStateMixin",
+        "GuiRendererMixin",
         "MinecraftClientMixin",
+        "MouseHandlerMixin",
         "ScreenMixin",
         "ScreenRenderMixin",
+        "WindowMixin",
         "compat.inventorytabs.TabsMixin"
     ]
 }

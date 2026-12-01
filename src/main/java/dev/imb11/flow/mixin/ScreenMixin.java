@@ -95,7 +95,7 @@ public abstract class ScreenMixin extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        if (RenderHelper.isRendering) {
+        if (RenderHelper.isRendering || RenderHelper.pushedScreenMatrix) {
             return;
         }
 

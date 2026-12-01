@@ -63,6 +63,13 @@ public class FlowConfig {
     @SerialEntry
     public boolean disableCrossInventoryAnimations = true;
 
+    @SerialEntry
+    public boolean enableInventoryScale = false;
+    @SerialEntry
+    public float inventoryScale = 3.0f;
+    @SerialEntry
+    public boolean scaleContainers = true;
+
     private record DisabledScreenCache(List<String> sourceList, int sourceSize, Set<String> names) {}
 
     private static volatile DisabledScreenCache disabledScreenCache;
@@ -348,6 +355,43 @@ public class FlowConfig {
                     .binding(defaults.disableCrossInventoryAnimations, () -> config.disableCrossInventoryAnimations, (val) -> config.disableCrossInventoryAnimations = val)
                     .build();
 
+            var inventoryScaleOption = Option.<Float>createBuilder()
+                    .name(Component.translatable("flow.config.inventoryScale"))
+                    .description(OptionDescription.createBuilder()
+                            .text(Component.translatable("flow.config.inventoryScale.desc"))
+                            .build())
+                    .controller(opt -> FloatSliderControllerBuilder.create(opt)
+                            .range(0.5f, 8.0f)
+                            .step(0.25f)
+                            .formatValue(value -> Component.literal(formatScale(value)))
+                    )
+                    .available(config.enableInventoryScale)
+                    .binding(defaults.inventoryScale, () -> config.inventoryScale, (val) -> config.inventoryScale = val)
+                    .build();
+
+            var scaleContainersOption = Option.<Boolean>createBuilder()
+                    .name(Component.translatable("flow.config.scaleContainers"))
+                    .description(OptionDescription.createBuilder()
+                            .text(Component.translatable("flow.config.scaleContainers.desc"))
+                            .build())
+                    .available(config.enableInventoryScale)
+                    .controller(opt -> BooleanControllerBuilder.create(opt).yesNoFormatter().coloured(true))
+                    .binding(defaults.scaleContainers, () -> config.scaleContainers, (val) -> config.scaleContainers = val)
+                    .build();
+
+            var enableInventoryScaleOption = Option.<Boolean>createBuilder()
+                    .name(Component.translatable("flow.config.enableInventoryScale"))
+                    .description(OptionDescription.createBuilder()
+                            .text(Component.translatable("flow.config.enableInventoryScale.desc"))
+                            .build())
+                    .listener((opt, val) -> {
+                        inventoryScaleOption.setAvailable(val);
+                        scaleContainersOption.setAvailable(val);
+                    })
+                    .controller(opt -> BooleanControllerBuilder.create(opt).yesNoFormatter().coloured(true))
+                    .binding(defaults.enableInventoryScale, () -> config.enableInventoryScale, (val) -> config.enableInventoryScale = val)
+                    .build();
+
             return builder
                     .title(Component.translatable("flow.config.title"))
                     .save(FlowAPI::handleConfigSaving)
@@ -366,10 +410,28 @@ public class FlowConfig {
                                     bgBlurIntensityOption
                             )).build())
                     .category(ConfigCategory.createBuilder()
+                            .name(Component.translatable("flow.config.category.scale"))
+                            .options(List.of(
+                                    enableInventoryScaleOption,
+                                    inventoryScaleOption,
+                                    scaleContainersOption
+                            )).build())
+                    .category(ConfigCategory.createBuilder()
                             .name(Component.translatable("flow.config.category.compat"))
                             .option(disabledScreens)
                             .option(crossInventoryAnimations)
                             .build());
         });
+    }
+
+    private static String formatScale(float value) {
+        if (Math.abs(value - Math.round(value)) < 1e-4f) {
+            return Math.round(value) + "x";
+        }
+        String text = Float.toString(Math.round(value * 100.0f) / 100.0f);
+        if (text.contains(".")) {
+            text = text.replaceAll("0+$", "").replaceAll("\\.$", "");
+        }
+        return text + "x";
     }
 }

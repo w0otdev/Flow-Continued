@@ -11,9 +11,8 @@ import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import org.apache.commons.lang3.text.WordUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ import java.util.List;
 public class FlowConfig {
     public static ConfigClassHandler<FlowConfig> CONFIG_CLASS_HANDLER = ConfigClassHandler
             .createBuilder(FlowConfig.class)
-            .id(Identifier.of("flow", "config"))
+            .id(Identifier.fromNamespaceAndPath("flow", "config"))
             .serializer(config -> GsonConfigSerializerBuilder
                     .create(config)
                     .setPath(FabricLoader.getInstance().getConfigDir().resolve("flow.config.json"))
@@ -74,81 +73,81 @@ public class FlowConfig {
     public static YetAnotherConfigLib getInstance() {
         return YetAnotherConfigLib.create(CONFIG_CLASS_HANDLER, (FlowConfig defaults, FlowConfig config, YetAnotherConfigLib.Builder builder) -> {
             var easeInTypeOption = Option.<Easings>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeInType"))
+                    .name(Component.translatable("flow" + ".config." + "easeInType"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeInType" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeInType" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> EnumControllerBuilder.create(opt)
                             .enumClass(Easings.class)
-                            .formatValue(value -> Text.translatable("flow.config.easingType." + value.name()))
+                            .formatValue(value -> Component.translatable("flow.config.easingType." + value.name()))
                     )
                     .binding(defaults.easeInType, () -> config.easeInType, (val) -> config.easeInType = val)
                     .build();
 
             var easeInAnimationTypeOption = Option.<AnimationType>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeInAnimationType"))
+                    .name(Component.translatable("flow" + ".config." + "easeInAnimationType"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeInAnimationType" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeInAnimationType" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> EnumControllerBuilder.create(opt)
                             .enumClass(AnimationType.class)
-                            .formatValue(value -> Text.translatable("flow.config.animationType." + value.name()))
+                            .formatValue(value -> Component.translatable("flow.config.animationType." + value.name()))
                     )
                     .binding(defaults.easeInAnimationType, () -> config.easeInAnimationType, (val) -> config.easeInAnimationType = val)
                     .build();
 
             var easeOutTypeOption = Option.<Easings>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeOutType"))
+                    .name(Component.translatable("flow" + ".config." + "easeOutType"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeOutType" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeOutType" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> EnumControllerBuilder.create(opt)
                             .enumClass(Easings.class)
-                            .formatValue(value -> Text.translatable("flow.config.easingType." + value.name()))
+                            .formatValue(value -> Component.translatable("flow.config.easingType." + value.name()))
                     )
                     .binding(defaults.easeOutType, () -> config.easeOutType, (val) -> config.easeOutType = val)
                     .build();
 
             var easeOutAnimationTypeOption = Option.<AnimationType>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeOutAnimationType"))
+                    .name(Component.translatable("flow" + ".config." + "easeOutAnimationType"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeOutAnimationType" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeOutAnimationType" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> EnumControllerBuilder.create(opt)
                             .enumClass(AnimationType.class)
-                            .formatValue(value -> Text.translatable("flow.config.animationType." + value.name()))
+                            .formatValue(value -> Component.translatable("flow.config.animationType." + value.name()))
                     )
                     .binding(defaults.easeOutAnimationType, () -> config.easeOutAnimationType, (val) -> config.easeOutAnimationType = val)
                     .build();
 
             var easeInDurationOption = Option.<Float>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeInDuration"))
+                    .name(Component.translatable("flow" + ".config." + "easeInDuration"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeInDuration" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeInDuration" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> FloatSliderControllerBuilder.create(opt)
                             .range(0.1f, 10f)
                             .step(0.1f)
-                            .formatValue(value -> Text.of(Math.round(value * 1000) + "ms"))
+                            .formatValue(value -> Component.literal(Math.round(value * 1000) + "ms"))
                     )
                     .binding(defaults.easeInDuration, () -> config.easeInDuration, (val) -> config.easeInDuration = val)
                     .build();
 
             var easeOutDurationOption = Option.<Float>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "easeOutDuration"))
+                    .name(Component.translatable("flow" + ".config." + "easeOutDuration"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "easeOutDuration" + ".desc"))
-                            .webpImage(Identifier.of("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
+                            .text(Component.translatable("flow" + ".config." + "easeOutDuration" + ".desc"))
+                            .webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"))
                             .build())
                     .controller(opt -> FloatSliderControllerBuilder.create(opt)
                             .range(0.1f, 10f)
                             .step(0.1f)
-                            .formatValue(value -> Text.of(Math.round(value * 1000) + "ms"))
+                            .formatValue(value -> Component.literal(Math.round(value * 1000) + "ms"))
                     )
                     .binding(defaults.easeOutDuration, () -> config.easeOutDuration, (val) -> config.easeOutDuration = val)
                     .build();
@@ -158,15 +157,15 @@ public class FlowConfig {
                     easeInAnimationTypeOption,
                     easeInDurationOption
             ));
-            String id1 = "disable" + WordUtils.capitalize("easeIn");
+            String id1 = "disableEaseIn";
             var descriptionBuilder1 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + id1 + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + id1 + ".desc"));
 
-            descriptionBuilder1.webpImage(Identifier.of("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"));
+            descriptionBuilder1.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeIn".toLowerCase() + ".webp"));
 
-            String id3 = "disable" + WordUtils.capitalize("easeIn");
+            String id3 = "disableEaseIn";
             var builder5 = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + id3))
+                    .name(Component.translatable("flow" + ".config." + id3))
                     .description(descriptionBuilder1.build())
                     .controller(opt3 -> BooleanControllerBuilder.create(opt3).yesNoFormatter())
                     .binding(defaults.disableEaseIn, () -> config.disableEaseIn, (val4) -> config.disableEaseIn = val4);
@@ -177,12 +176,12 @@ public class FlowConfig {
                     }).build();
 
             var builder10 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + "group." + "easeIn" + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + "group." + "easeIn" + ".desc"));
 
-            builder10.webpImage(Identifier.of("flow", "textures/config/" + ("group." + "easeIn").replace("group.", "").toLowerCase() + ".webp"));
+            builder10.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + ("group." + "easeIn").replace("group.", "").toLowerCase() + ".webp"));
 
             var easeInOptionGroup = OptionGroup.createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "group." + "easeIn"))
+                    .name(Component.translatable("flow" + ".config." + "group." + "easeIn"))
                     .collapsed(false)
                     .description(builder10.build())
                     .option(toggleOption1)
@@ -194,15 +193,15 @@ public class FlowConfig {
                     easeOutAnimationTypeOption,
                     easeOutDurationOption
             ));
-            String id = "disable" + WordUtils.capitalize("easeOut");
+            String id = "disableEaseOut";
             var descriptionBuilder = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + id + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + id + ".desc"));
 
-            descriptionBuilder.webpImage(Identifier.of("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"));
+            descriptionBuilder.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "easeOut".toLowerCase() + ".webp"));
 
-            String id2 = "disable" + WordUtils.capitalize("easeOut");
+            String id2 = "disableEaseOut";
             var builder4 = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + id2))
+                    .name(Component.translatable("flow" + ".config." + id2))
                     .description(descriptionBuilder.build())
                     .controller(opt2 -> BooleanControllerBuilder.create(opt2).yesNoFormatter())
                     .binding(defaults.disableEaseOut, () -> config.disableEaseOut, (val1) -> config.disableEaseOut = val1);
@@ -213,12 +212,12 @@ public class FlowConfig {
                     }).build();
 
             var builder9 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + "group." + "easeOut" + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + "group." + "easeOut" + ".desc"));
 
-            builder9.webpImage(Identifier.of("flow", "textures/config/" + ("group." + "easeOut").replace("group.", "").toLowerCase() + ".webp"));
+            builder9.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + ("group." + "easeOut").replace("group.", "").toLowerCase() + ".webp"));
 
             var easeOutOptionGroup = OptionGroup.createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "group." + "easeOut"))
+                    .name(Component.translatable("flow" + ".config." + "group." + "easeOut"))
                     .collapsed(false)
                     .description(builder9.build())
                     .option(toggleOption)
@@ -227,10 +226,10 @@ public class FlowConfig {
 
             // blurs + tint
             var builder8 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow"+ ".config." + "bgColorTint" + ".desc"));
+                    .text(Component.translatable("flow"+ ".config." + "bgColorTint" + ".desc"));
 
             var bgColorTintOption = Option.<Color>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "bgColorTint"))
+                    .name(Component.translatable("flow" + ".config." + "bgColorTint"))
                     .description(builder8.build())
                     .controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(true))
                     .available(!Flow.areBackgroundModsPresent())
@@ -238,29 +237,29 @@ public class FlowConfig {
                     .build();
 
             var builder3 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + "bgBlurIntensity" + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + "bgBlurIntensity" + ".desc"));
 
-            builder3.webpImage(Identifier.of("flow", "textures/config/" + "bgBlurIntensity".replace("group.", "").toLowerCase() + ".webp"));
+            builder3.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "bgBlurIntensity".replace("group.", "").toLowerCase() + ".webp"));
 
             var bgBlurIntensityOption = Option.<Float>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "bgBlurIntensity"))
+                    .name(Component.translatable("flow" + ".config." + "bgBlurIntensity"))
                     .description(builder3.build())
                     .controller(opt -> FloatSliderControllerBuilder.create(opt)
                             .range(0.1f, 1f)
                             .step(0.1f)
-                            .formatValue(value -> Text.of(Math.round(value * 100) + "%"))
+                            .formatValue(value -> Component.literal(Math.round(value * 100) + "%"))
                     )
                     .available(!Flow.areBackgroundModsPresent())
                     .binding(defaults.bgBlurIntensity, () -> config.bgBlurIntensity, (val) -> config.bgBlurIntensity = val)
                     .build();
 
             var builder2 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + "disableBgBlur" + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + "disableBgBlur" + ".desc"));
 
-            builder2.webpImage(Identifier.of("flow", "textures/config/" + "disableBgBlur".toLowerCase() + ".webp"));
+            builder2.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "disableBgBlur".toLowerCase() + ".webp"));
 
             var disableBgBlurOption = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "disableBgBlur"))
+                    .name(Component.translatable("flow" + ".config." + "disableBgBlur"))
                     .description(builder2.build())
                     .listener((opt, val) -> {
                         bgBlurIntensityOption.setAvailable(!val);
@@ -271,12 +270,12 @@ public class FlowConfig {
                     .build();
 
             var builder1 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow" + ".config." + "disableBgTint" + ".desc"));
+                    .text(Component.translatable("flow" + ".config." + "disableBgTint" + ".desc"));
 
-            builder1.webpImage(Identifier.of("flow", "textures/config/" + "disableBgTint".toLowerCase() + ".webp"));
+            builder1.webpImage(Identifier.fromNamespaceAndPath("flow", "textures/config/" + "disableBgTint".toLowerCase() + ".webp"));
 
             var disableBgTintOption = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "disableBgTint"))
+                    .name(Component.translatable("flow" + ".config." + "disableBgTint"))
                     .description(builder1.build())
                     .listener((opt, val) -> {
                         bgColorTintOption.setAvailable(!val);
@@ -287,9 +286,9 @@ public class FlowConfig {
                     .build();
 
             var disableAllBackgroundModificationsOption = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "disableAllBackgroundModifications"))
+                    .name(Component.translatable("flow" + ".config." + "disableAllBackgroundModifications"))
                     .description(OptionDescription.createBuilder()
-                            .text(Text.translatable("flow" + ".config." + "disableAllBackgroundModifications" + ".desc"))
+                            .text(Component.translatable("flow" + ".config." + "disableAllBackgroundModifications" + ".desc"))
                             .build())
                     .listener((opt, val) -> {
                         bgColorTintOption.setAvailable(!val);
@@ -303,10 +302,10 @@ public class FlowConfig {
                     .build();
 
             var builder7 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow"+ ".config." + "disabledScreens" + ".desc"));
+                    .text(Component.translatable("flow"+ ".config." + "disabledScreens" + ".desc"));
 
             var disabledScreens = ListOption.<String>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "disabledScreens"))
+                    .name(Component.translatable("flow" + ".config." + "disabledScreens"))
                     .description(builder7.build())
                     .collapsed(false)
                     .binding(defaults.disabledScreens, () -> config.disabledScreens, (val) -> config.disabledScreens = val)
@@ -315,25 +314,25 @@ public class FlowConfig {
                     .build();
 
             var builder6 = OptionDescription.createBuilder()
-                    .text(Text.translatable("flow"+ ".config." + "disableCrossInventoryAnimations" + ".desc"));
+                    .text(Component.translatable("flow"+ ".config." + "disableCrossInventoryAnimations" + ".desc"));
 
             var crossInventoryAnimations = Option.<Boolean>createBuilder()
-                    .name(Text.translatable("flow" + ".config." + "disableCrossInventoryAnimations"))
+                    .name(Component.translatable("flow" + ".config." + "disableCrossInventoryAnimations"))
                     .description(builder6.build())
                     .controller(opt -> BooleanControllerBuilder.create(opt).yesNoFormatter().coloured(true))
                     .binding(defaults.disableCrossInventoryAnimations, () -> config.disableCrossInventoryAnimations, (val) -> config.disableCrossInventoryAnimations = val)
                     .build();
 
             return builder
-                    .title(Text.translatable("flow.config.title"))
+                    .title(Component.translatable("flow.config.title"))
                     .save(FlowAPI::handleConfigSaving)
                     .category(ConfigCategory.createBuilder()
-                            .name(Text.translatable("flow.config.category.easings"))
+                            .name(Component.translatable("flow.config.category.easings"))
                             .group(easeInOptionGroup)
                             .group(easeOutOptionGroup)
                             .build())
                     .category(ConfigCategory.createBuilder()
-                            .name(Text.translatable("flow.config.category.background"))
+                            .name(Component.translatable("flow.config.category.background"))
                             .options(List.of(
                                     disableAllBackgroundModificationsOption,
                                     disableBgTintOption,
@@ -342,7 +341,7 @@ public class FlowConfig {
                                     bgBlurIntensityOption
                             )).build())
                     .category(ConfigCategory.createBuilder()
-                            .name(Text.translatable("flow.config.category.compat"))
+                            .name(Component.translatable("flow.config.category.compat"))
                             .option(disabledScreens)
                             .option(crossInventoryAnimations)
                             .build());

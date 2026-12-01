@@ -1,30 +1,29 @@
 package dev.imb11.flow.api.animation;
 
-import dev.imb11.flow.Flow;
 import dev.imb11.flow.config.FlowConfig;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.Mth;
 
 public enum AnimationType {
     slideUp((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), height, 0);
+        var easedValue = Mth.lerp(easing.eval(progress), height, 0);
         return new OffsetProvider(0, easedValue, 0, false, true);
     }),
     slideDown((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), -height, 0);
+        var easedValue = Mth.lerp(easing.eval(progress), -height, 0);
         return new OffsetProvider(0, easedValue, 0, false, true);
     }),
     slideLeft((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), -width, 0);
+        var easedValue = Mth.lerp(easing.eval(progress), -width, 0);
         return new OffsetProvider(easedValue, 0, 0, false, true);
     }),
     slideRight((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), width, 0);
+        var easedValue = Mth.lerp(easing.eval(progress), width, 0);
         return new OffsetProvider(easedValue, 0, 0, false, true);
     }),
     expandMiddleLeft((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), -width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -33,9 +32,9 @@ public enum AnimationType {
         return provider;
     }),
     expandMiddleRight((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -44,9 +43,9 @@ public enum AnimationType {
         return provider;
     }),
     expandMiddleCenter((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width / 2f, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -55,9 +54,9 @@ public enum AnimationType {
         return provider;
     }),
     expandTopLeft((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), -width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -66,9 +65,9 @@ public enum AnimationType {
         return provider;
     }),
     expandTopRight((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -77,9 +76,9 @@ public enum AnimationType {
         return provider;
     }),
     expandTopCenter((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width / 2f, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -88,9 +87,9 @@ public enum AnimationType {
         return provider;
     }),
     expandBottomLeft((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), -width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -99,9 +98,9 @@ public enum AnimationType {
         return provider;
     }),
     expandBottomRight((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 
@@ -110,9 +109,9 @@ public enum AnimationType {
         return provider;
     }),
     expandBottomCenter((width, height, progress, easing) -> {
-        var easedValue = MathHelper.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = MathHelper.lerp(easing.eval(progress), height, 0f);
-        var offsetW = MathHelper.lerp(easing.eval(progress), width / 2f, 0f);
+        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
+        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
+        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
 
         var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
 

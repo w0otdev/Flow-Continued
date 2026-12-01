@@ -1,9 +1,9 @@
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19.4'
     id 'maven-publish'
 }
 
-version =  property("mod.version") + "+" + stonecutter.current.version
+version = property("mod.version") + "+" + property("mod.minecraft_version")
 group = "dev.imb11"
 
 base {
@@ -20,81 +20,44 @@ repositories {
     maven { url "https://maven.imb11.dev/releases" }
     maven { url "https://repo.sleeping.town/" }
     maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = "https://api.modrinth.com/maven"
-            }
-        }
-        filter {
-            includeGroup "maven.modrinth"
-        }
-    }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${stonecutter.current.version}"
-    mappings "net.fabricmc:yarn:${property('deps.yarn')}:v2"
+    minecraft "com.mojang:minecraft:${property('mod.minecraft_version')}"
 
-    modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
+    implementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
 
-    modImplementation include("dev.isxander:yet-another-config-lib:${property("deps.yacl")}") {
+    implementation include("dev.isxander:yet-another-config-lib:${property('deps.yacl')}") {
         exclude group: "net.fabricmc.fabric-api", module: "fabric-api"
     }
 
-    modImplementation ("dev.imb11:mru:${property("deps.mru")}+${stonecutter.current.version.replace("1.21.3", "1.21.4")}+fabric", {
-        transitive = false
-    })
-
-    //	Compatability mods.
-    modLocalRuntime modCompileOnly("com.terraformersmc:modmenu:${property('runtime.modmenu')}")
-
-    modCompileOnly("dev.emi:emi-fabric:${property('runtime.emi')}")
-
-    modCompileOnly("maven.modrinth:brb:${property('runtime.brb')}")
-//    modLocalRuntime("maven.modrinth:architectury-api:${property('runtime.architectury')}")
-//    modLocalRuntime("maven.modrinth:cloth-config:${property('runtime.cloth')}")
-
-    if (stonecutter.current.version == "1.20.1")
-        modImplementation "folk.sisby:inventory-tabs:1.1.8+1.20"
-}
-
-if (stonecutter.current.active) {
-    loom {
-        runConfigs.all {
-            ideConfigGenerated = true
-            // generate IDE tasks for running client, server and testmod, datagen if those are present
-            runDir "../../run" // use a global run directory for all versions
-        }
-    }
+    // Compatability mods.
+    compileOnly "com.terraformersmc:modmenu:${property('runtime.modmenu')}"
+    runtimeOnly "com.terraformersmc:modmenu:${property('runtime.modmenu')}"
 }
 
 loom {
-    accessWidenerPath.set(getRootProject().file("src/main/resources/flow.accesswidener"))
-
-//    validateAccessWidener.enabled = false
+    runConfigs.all {
+        ideConfigGenerated = true
+        runDir "run"
+    }
 }
 
 processResources {
     filesMatching("fabric.mod.json") {
         expand 'mod_version': project.version,
-                'target_minecraft': project.property('mod.target'),
-                'target_mru': project.property('deps.mru')
+                'target_minecraft': project.property('mod.target')
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 17
+    it.options.release = 25
 }
 
 java {
-//    withSourcesJar()
-    var version = stonecutter.eval(stonecutter.current.version, ">1.20.4") ? JavaVersion.VERSION_21 : JavaVersion.VERSION_17
-
-    sourceCompatibility = version
-    targetCompatibility = version
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
@@ -103,7 +66,6 @@ jar {
     }
 }
 
-// configure the maven publication
 publishing {
     publications {
         mavenJava(MavenPublication) {
@@ -111,11 +73,6 @@ publishing {
         }
     }
 
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
     repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
     }
 }

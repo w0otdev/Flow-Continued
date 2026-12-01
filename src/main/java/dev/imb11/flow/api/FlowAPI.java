@@ -1,12 +1,7 @@
 package dev.imb11.flow.api;
 
-import dev.imb11.flow.compat.emi.EmiCompat;
 import dev.imb11.flow.config.FlowConfig;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
 
 public class FlowAPI {
     /**
@@ -104,14 +99,5 @@ public class FlowAPI {
      */
     public static void handleConfigSaving() {
         FlowConfig.CONFIG_CLASS_HANDLER.save();
-
-        FabricLoader loader = FabricLoader.getInstance();
-
-        if(loader.isModLoaded("emi")) {
-            if(FlowConfig.get().easeInAnimationType.name().contains("expand")
-            || FlowConfig.get().easeOutAnimationType.name().contains("expand")) {
-                EmiCompat.displayExpandWarningToast();
-            }
-        }
     }
 }

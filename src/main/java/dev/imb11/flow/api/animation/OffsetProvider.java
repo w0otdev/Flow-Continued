@@ -1,8 +1,6 @@
 package dev.imb11.flow.api.animation;
 
-import dev.imb11.flow.compat.emi.EmiStackBatcherSetter;
-import net.minecraft.client.util.math.MatrixStack;
-import org.jetbrains.annotations.ApiStatus;
+import org.joml.Matrix3x2fStack;
 
 public class OffsetProvider {
     private final float x;
@@ -63,35 +61,23 @@ public class OffsetProvider {
     }
 
     /**
-     * Apply the offset to EMI's stack batcher.
-     * @param stackBatcher The stack batcher to apply the offset to.
-     */
-    @ApiStatus.Internal
-    public void apply(EmiStackBatcherSetter stackBatcher) {
-        if(shouldTranslate) {
-            stackBatcher.setX((int) x + stackBatcher.getInitialX());
-            stackBatcher.setY((int) y);
-        }
-    }
-
-    /**
      * Negate the offset of the animation, useful to fix anything you don't want animated on the screen.
      * @param matrices The matrix stack to apply the negation to.
      */
-    public void negate(MatrixStack matrices) {
+    public void negate(Matrix3x2fStack matrices) {
         if(shouldScale) {
             if(overrideScale) {
-                matrices.scale(1f/overrideScaleX, 1f/overrideScaleY, 1f/overrideScaleZ);
+                matrices.scale(1f/overrideScaleX, 1f/overrideScaleY);
             } else {
-                matrices.scale(1f/x, 1f/y, 1f/z);
+                matrices.scale(1f/x, 1f/y);
             }
         }
 
         if(shouldTranslate) {
             if(overrideTranslation) {
-                matrices.translate(-overrideTranslationX, -overrideTranslationY, -overrideTranslationZ);
+                matrices.translate(-overrideTranslationX, -overrideTranslationY);
             } else {
-                matrices.translate(-x, -y, -z);
+                matrices.translate(-x, -y);
             }
         }
     }
@@ -100,20 +86,20 @@ public class OffsetProvider {
      * Apply the animation offset to the matrix stack.
      * @param matrices The matrix stack to apply the offset to.
      */
-    public void apply(MatrixStack matrices) {
+    public void apply(Matrix3x2fStack matrices) {
         if(shouldTranslate) {
             if(overrideTranslation) {
-                matrices.translate(overrideTranslationX, overrideTranslationY, overrideTranslationZ);
+                matrices.translate(overrideTranslationX, overrideTranslationY);
             } else {
-                matrices.translate(x, y, z);
+                matrices.translate(x, y);
             }
         }
 
         if(shouldScale) {
             if(overrideScale) {
-                matrices.scale(overrideScaleX, overrideScaleY, overrideScaleZ);
+                matrices.scale(overrideScaleX, overrideScaleY);
             } else {
-                matrices.scale(x, y, z);
+                matrices.scale(x, y);
             }
         }
     }

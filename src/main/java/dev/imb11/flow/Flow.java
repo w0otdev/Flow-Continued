@@ -5,9 +5,9 @@ import dev.imb11.flow.config.FlowConfig;
 import dev.imb11.flow.render.RenderHelper;
 import net.fabricmc.api.ClientModInitializer;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,23 +23,12 @@ public class Flow implements ClientModInitializer {
 	public void onInitializeClient() {
 		FlowConfig.load();
 
-		HudRenderCallback.EVENT.register((context, tickDeltac) -> {
-			float frameDuration = MinecraftClient.getInstance().getRenderTickCounter().getLastFrameDuration() / 25;
-
-			context.getMatrices().push();
-			context.getMatrices().translate(0, 0, 5000);
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("flow", "closing_transition"), (graphics, deltaTracker) -> {
+			float frameDuration = deltaTracker.getRealtimeDeltaTicks() / 25;
 
 			if(FlowAPI.isInTransition() && FlowAPI.isClosing()) {
-				RenderHelper.renderOutput(context, frameDuration);
+				RenderHelper.renderOutput(graphics, frameDuration);
 			}
-
-			context.getMatrices().pop();
-
-//			if(buf != null && MinecraftClient.getInstance().currentScreen == null) {
-////				new BuiltBuffer(buf.getAllocated(), new BuiltBuffer.DrawParameters(RenderLayer.getGui().getVertexFormat(), ))
-////				context.getVertexConsumers().draw(RenderLayer.getGui(), buf);
-////				buf.draw();
-//			}
 		});
 	}
 }

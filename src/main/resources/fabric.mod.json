@@ -14,25 +14,21 @@
 	"license": "ARR",
 	"icon": "assets/flow/icon.png",
 	"environment": "*",
-	"accessWidener": "flow.accesswidener",
 	"entrypoints": {
 		"client": [
 			"dev.imb11.flow.Flow"
 		],
 		"modmenu": [
 			"dev.imb11.flow.compat.ModMenuCompat"
-		],
-		"mru-compat-emi": [
-			"dev.imb11.flow.compat.emi.EmiCompat"
 		]
 	},
 	"mixins": [
 		"flow.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.15.0",
+		"fabricloader": ">=0.20.0",
 		"minecraft": "${target_minecraft}",
 		"fabric-api": "*",
-		"mru": "~${target_mru}"
+		"java": ">=25"
 	}
 }

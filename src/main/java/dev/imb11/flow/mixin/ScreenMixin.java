@@ -7,32 +7,27 @@ import dev.imb11.flow.api.animation.OffsetProvider;
 import dev.imb11.flow.config.FlowConfig;
 import dev.imb11.flow.render.FlowBackgroundHelper;
 import dev.imb11.flow.render.RenderHelper;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.Drawable;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.client.gui.screen.ingame.InventoryScreen;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.awt.*;
 
-@Mixin(HandledScreen.class)
+@Mixin(AbstractContainerScreen.class)
 public abstract class ScreenMixin extends Screen {
     @Unique
     private float elapsed = 0f;
 
-    @Shadow protected abstract void drawBackground(DrawContext context, float delta, int mouseX, int mouseY);
-
-    protected ScreenMixin(Text title) {
+    protected ScreenMixin(Component title) {
         super(title);
     }
 
@@ -45,19 +40,20 @@ public abstract class ScreenMixin extends Screen {
         if(FlowAPI.DISABLE_TEMPORARILY) {
             temp_disableEaseIn = true;
             boolean inCreative = ((Object) this) instanceof InventoryScreen;
-            if (!((inCreative && this.client.interactionManager.hasCreativeInventory()))) {
+            if (!(inCreative && this.minecraft.player != null && this.minecraft.player.hasInfiniteMaterials())) {
                 FlowAPI.toggleTemporaryDisable();
             }
         }
     }
 
-    @Inject(method = "close", at = @At("HEAD"))
+    @Inject(method = "onClose", at = @At("HEAD"))
     private void $mark_exit_animation(CallbackInfo ci) {
         if(isDisabledScreen() || FlowConfig.get().disableEaseOut) return;
 
         FlowAPI.setInTransition(true);
         FlowAPI.setClosing(true);
         RenderHelper.elapsed = 0f;
+        RenderHelper.cacheScreen((AbstractContainerScreen<?>) (Object) this);
     }
 
     @Unique
@@ -67,14 +63,14 @@ public abstract class ScreenMixin extends Screen {
     }
 
     @Override
-    public void renderInGameBackground(DrawContext context) {
+    public void extractTransparentBackground(GuiGraphicsExtractor context) {
         if(RenderHelper.isRendering || FlowBackgroundHelper.shouldSkipRender()) {
             if(!RenderHelper.isRendering) {
-                super.renderInGameBackground(context);
+                super.extractTransparentBackground(context);
             }
             return;
         }
-        assert this.client != null;
+        assert this.minecraft != null;
 
         if (isDisabledScreen() || (FlowConfig.get().disableEaseIn)) {
             FlowBackgroundHelper.renderStaticBg(this, context);
@@ -89,25 +85,21 @@ public abstract class ScreenMixin extends Screen {
         }
 
         Color bgColorTint = FlowConfig.get().bgColorTint;
-        int alpha = MathHelper.lerp(eased, 0x00, bgColorTint.getAlpha());
+        int alpha = Mth.lerpInt(eased, 0x00, bgColorTint.getAlpha());
         int RRGGBB = FlowConfig.get().bgColorTint.getRGB();
         int AARRGGBB = (alpha << 24) | (RRGGBB & 0x00FFFFFF);
-        float blurIntensity = MathHelper.lerp(eased, 0, FlowConfig.get().bgBlurIntensity * 16);
+        float blurIntensity = Mth.lerp(eased, 0, FlowConfig.get().bgBlurIntensity * 16);
 
         FlowBackgroundHelper.renderBgEffects(this.width, this.height, context, blurIntensity, AARRGGBB);
     }
 
-    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;render(Lnet/minecraft/client/gui/DrawContext;IIF)V"))
-    private void $render_animation(Screen instance, DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderInGameBackground(context);
-        if(RenderHelper.isRendering) {
-            super.render(context, mouseX, mouseY, delta);
+    @Override
+    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        if (RenderHelper.isRendering) {
             return;
         }
 
-        RenderHelper.cacheScreen((HandledScreen<?>) (Object) this, context, delta, mouseX, mouseY);
-
-        elapsed += MinecraftClient.getInstance().getRenderTickCounter().getLastFrameDuration() / 25;
+        elapsed += Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks() / 25;
 
         var totalTime = FlowConfig.get().easeInDuration;
 
@@ -122,23 +114,16 @@ public abstract class ScreenMixin extends Screen {
             FlowAPI.setInTransition(false);
         }
 
-        boolean shouldApply = true;
+        super.extractBackground(context, mouseX, mouseY, delta);
 
-        if((FlowConfig.get().disableEaseIn || isDisabledScreen() || temp_disableEaseIn) && !FlowAPI.isClosing()) {
-            context.getMatrices().push();
-            shouldApply = false;
-        }
+        // 26.3: push offset matrix after screen background so container panel and contents animate together
+        context.pose().pushMatrix();
+        RenderHelper.pushedScreenMatrix = true;
 
-        if(shouldApply) {
+        if (!((FlowConfig.get().disableEaseIn || isDisabledScreen() || temp_disableEaseIn) && !FlowAPI.isClosing())) {
             AnimationType animationType = AnimationType.getAnimationType(false);
             OffsetProvider provider = animationType.calculateOffset(this.width, this.height, progress, false);
-            provider.apply(context.getMatrices());
-        }
-
-        this.drawBackground(context, delta, mouseX, mouseY);
-
-        for (Drawable drawable : ((ScreenAccessor) this).getDrawables()) {
-            drawable.render(context, mouseX, mouseY, delta);
+            provider.apply(context.pose());
         }
     }
 }

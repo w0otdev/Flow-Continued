@@ -2,128 +2,32 @@ package dev.imb11.flow.api.animation;
 
 import dev.imb11.flow.config.FlowConfig;
 import net.minecraft.util.Mth;
+import org.joml.Matrix3x2fStack;
 
 public enum AnimationType {
-    slideUp((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), height, 0);
-        return new OffsetProvider(0, easedValue, 0, false, true);
-    }),
-    slideDown((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), -height, 0);
-        return new OffsetProvider(0, easedValue, 0, false, true);
-    }),
-    slideLeft((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), -width, 0);
-        return new OffsetProvider(easedValue, 0, 0, false, true);
-    }),
-    slideRight((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), width, 0);
-        return new OffsetProvider(easedValue, 0, 0, false, true);
-    }),
-    expandMiddleLeft((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
+    slideUp(false, 0f, 1f),
+    slideDown(false, 0f, -1f),
+    slideLeft(false, -1f, 0f),
+    slideRight(false, 1f, 0f),
+    expandMiddleLeft(true, -1f, 0.5f),
+    expandMiddleRight(true, 1f, 0.5f),
+    expandMiddleCenter(true, 0.5f, 0.5f),
+    expandTopLeft(true, -1f, -1f),
+    expandTopRight(true, 1f, -1f),
+    expandTopCenter(true, 0.5f, -1f),
+    expandBottomLeft(true, -1f, 1f),
+    expandBottomRight(true, 1f, 1f),
+    expandBottomCenter(true, 0.5f, 1f);
 
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
+    private final boolean scales;
+    private final float xFactor;
+    private final float yFactor;
 
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandMiddleRight((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandMiddleCenter((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height / 2f, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandTopLeft((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandTopRight((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandTopCenter((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), -height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandBottomLeft((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), -width, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandBottomRight((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),
-    expandBottomCenter((width, height, progress, easing) -> {
-        var easedValue = Mth.lerp(easing.eval(progress), 0f, 1f);
-        var offsetH = Mth.lerp(easing.eval(progress), height, 0f);
-        var offsetW = Mth.lerp(easing.eval(progress), width / 2f, 0f);
-
-        var provider = new OffsetProvider(easedValue, easedValue, 1f, true, true);
-
-        provider.setOverridenTranslation(offsetW, offsetH, 0f);
-
-        return provider;
-    }),;
-
-    /**
-     * The offset distributor - used to calculate the offsets of the animation using the width, height, progress and easing.
-     */
-    private final OffsetDistributor offsetDistributor;
+    AnimationType(boolean scales, float xFactor, float yFactor) {
+        this.scales = scales;
+        this.xFactor = xFactor;
+        this.yFactor = yFactor;
+    }
 
     /**
      * Calculate the offset for the animation.
@@ -134,7 +38,8 @@ public enum AnimationType {
      * @return The offset provider.
      */
     public OffsetProvider calculateOffset(float width, float height, float progress, boolean isClosing) {
-        return this.calculateOffset(width, height, progress, isClosing ? FlowConfig.get().easeOutType : FlowConfig.get().easeInType);
+        FlowConfig config = FlowConfig.get();
+        return this.calculateOffset(width, height, progress, isClosing ? config.easeOutType : config.easeInType);
     }
 
     /**
@@ -146,7 +51,42 @@ public enum AnimationType {
      * @return The offset provider.
      */
     public OffsetProvider calculateOffset(float width, float height, float progress, Easings easing) {
-        return offsetDistributor.distribute(width, height, progress, easing);
+        float eased = easing.eval(progress);
+        float tx = xFactor == 0f ? 0f : Mth.lerp(eased, width * xFactor, 0f);
+        float ty = yFactor == 0f ? 0f : Mth.lerp(eased, height * yFactor, 0f);
+
+        if (!scales) {
+            return new OffsetProvider(tx, ty, 0f, false, true);
+        }
+
+        float scale = Mth.lerp(eased, 0f, 1f);
+        OffsetProvider provider = new OffsetProvider(scale, scale, 1f, true, true);
+        provider.setOverridenTranslation(tx, ty, 0f);
+        return provider;
+    }
+
+    /**
+     * Apply the animation offset directly to a matrix stack without allocating an {@link OffsetProvider}.
+     */
+    public void applyOffset(Matrix3x2fStack matrices, float width, float height, float progress, boolean isClosing) {
+        FlowConfig config = FlowConfig.get();
+        this.applyOffset(matrices, width, height, progress, isClosing ? config.easeOutType : config.easeInType);
+    }
+
+    /**
+     * Apply the animation offset directly to a matrix stack without allocating an {@link OffsetProvider}.
+     */
+    // Applies transform directly to avoid per-frame OffsetProvider allocation on the render path.
+    public void applyOffset(Matrix3x2fStack matrices, float width, float height, float progress, Easings easing) {
+        float eased = easing.eval(progress);
+        float tx = xFactor == 0f ? 0f : Mth.lerp(eased, width * xFactor, 0f);
+        float ty = yFactor == 0f ? 0f : Mth.lerp(eased, height * yFactor, 0f);
+        matrices.translate(tx, ty);
+
+        if (scales) {
+            float scale = Mth.lerp(eased, 0f, 1f);
+            matrices.scale(scale, scale);
+        }
     }
 
     /**
@@ -155,15 +95,7 @@ public enum AnimationType {
      * @return The animation type.
      */
     public static AnimationType getAnimationType(boolean isClosing) {
-        if(isClosing) return FlowConfig.get().easeOutAnimationType;
-        else return FlowConfig.get().easeInAnimationType;
-    }
-
-    /**
-     * Create a new animation type.
-     * @param offsetDistributor The offset distributor.
-     */
-    AnimationType(OffsetDistributor offsetDistributor) {
-        this.offsetDistributor = offsetDistributor;
+        FlowConfig config = FlowConfig.get();
+        return isClosing ? config.easeOutAnimationType : config.easeInAnimationType;
     }
 }

@@ -17,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class FlowConfig {
     public static ConfigClassHandler<FlowConfig> CONFIG_CLASS_HANDLER = ConfigClassHandler
@@ -62,12 +63,36 @@ public class FlowConfig {
     @SerialEntry
     public boolean disableCrossInventoryAnimations = true;
 
+    private record DisabledScreenCache(List<String> sourceList, int sourceSize, Set<String> names) {}
+
+    private static volatile DisabledScreenCache disabledScreenCache;
+
     public static FlowConfig get() {
         return CONFIG_CLASS_HANDLER.instance();
     }
 
     public static void load() {
         CONFIG_CLASS_HANDLER.load();
+        invalidateDisabledScreenCache();
+    }
+
+    public static void invalidateDisabledScreenCache() {
+        disabledScreenCache = null;
+    }
+
+    // O(1) lookup via immutable Set snapshot; volatile reference ensures safe publication.
+    public static boolean isScreenDisabled(String className) {
+        List<String> list = get().disabledScreens;
+        if (list == null || list.isEmpty()) {
+            return false;
+        }
+
+        DisabledScreenCache cache = disabledScreenCache;
+        if (cache == null || cache.sourceList() != list || cache.sourceSize() != list.size()) {
+            cache = new DisabledScreenCache(list, list.size(), Set.copyOf(list));
+            disabledScreenCache = cache;
+        }
+        return cache.names().contains(className);
     }
 
     public static YetAnotherConfigLib getInstance() {

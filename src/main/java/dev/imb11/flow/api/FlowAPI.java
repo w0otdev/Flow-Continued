@@ -64,13 +64,15 @@ public class FlowAPI {
      * This method is used to determine whether you should avoid calculating the transition.
      */
     public static boolean shouldAvoidCalculation() {
-        if(DISABLE_TEMPORARILY) {
+        if (DISABLE_TEMPORARILY) {
             return true;
         }
 
-        if(FlowAPI.isClosing() && !FlowConfig.get().disableEaseOut) {
+        FlowConfig config = FlowConfig.get();
+        if (FlowAPI.isClosing() && !config.disableEaseOut) {
             return false;
-        } else return FlowConfig.get().disableEaseIn;
+        }
+        return config.disableEaseIn;
     }
 
     /**
@@ -99,5 +101,6 @@ public class FlowAPI {
      */
     public static void handleConfigSaving() {
         FlowConfig.CONFIG_CLASS_HANDLER.save();
+        FlowConfig.invalidateDisabledScreenCache();
     }
 }
